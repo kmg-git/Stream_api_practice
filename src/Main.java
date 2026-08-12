@@ -4,28 +4,25 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 
 //TIP 코드를 <b>실행</b>하려면 <shortcut actionId="Run"/>을(를) 누르거나
 // 에디터 여백에 있는 <icon src="AllIcons.Actions.Execute"/> 아이콘을 클릭하세요.
 public class Main {
     public static void main(String[] args) {
 
-        List<String> names = List.of("김철수", "영희", "민수", "영희", "지원");
+        List<Integer> numbers = List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20);
 
-        names.stream()
-                .filter(name -> name.matches("^[가-힣]{2}"))  // 조건에 맞는 것만 통과
-                .map(String::toUpperCase)              // 각 요소를 변환
-                .distinct()                             // 중복 제거
-                .sorted(Comparator.naturalOrder())                                // 정렬
-                .forEach(System.out::println);
+        List<Integer> list = numbers.stream().
+                filter(n -> n%2 == 0).
+                map(n -> (int) Math.pow(n,2)).
+                filter(n -> n>=50).
+                sorted(Comparator.reverseOrder()).
+                limit(3).
+                collect(Collectors.toList());
 
+        System.out.println(list);
 
-
-        int totalLength = names.stream()
-                .mapToInt(String::length)
-                .reduce(0, (sum, len) -> sum + len);
-
-        System.out.println(totalLength);
 
     }
 }
