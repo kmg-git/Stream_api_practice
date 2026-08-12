@@ -18,6 +18,7 @@ public class Main {
                 map(n -> (int) Math.pow(n,2)).
                 filter(n -> n>=50).
                 sorted(Comparator.reverseOrder()).
+                skip(1).
                 limit(3).
                 collect(Collectors.toList());
 
