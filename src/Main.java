@@ -10,31 +10,14 @@ import java.util.function.Supplier;
 public class Main {
     public static void main(String[] args) {
 
+        List<String> names = List.of("철수", "영희", "민수", "영희", "지원");
 
-        List<Student> students = new ArrayList<>(List.of(
-                new Student("철수", 85),
-                new Student("영희", 95),
-                new Student("민수", 70)
-        ));
-
-        System.out.println("=== 정렬 — 람다 ===");
-        students.sort((a, b) -> a.getScore() - b.getScore());
-        students.forEach(s -> System.out.println(s.name + ": " + s.score));
-
-        System.out.println("=== 정렬 — 메서드 참조 (Student::getScore) ===");
-        students.sort(Comparator.comparing(Student::getScore));
-        students.forEach(s -> System.out.println(s.name + ": " + s.score));
-
-        System.out.println("=== 특정 객체의 인스턴스 메서드 참조 ===");
-        Student chulsoo = students.get(0);
-        Runnable r1 = () -> chulsoo.introduce();   // 람다
-        Runnable r2 = chulsoo::introduce;           // 메서드 참조 (완전히 같은 뜻)
-        r1.run();
-        r2.run();
-
-        System.out.println("=== 불특정 객체의 인스턴스 메서드 참조 ===");
-        students.forEach(s -> s.introduce());       // 람다
-        students.forEach(Student::introduce);        // 메서드 참조 (완전히 같은 뜻)
+        names.stream()
+                .filter(name -> name.startsWith("영"))  // 조건에 맞는 것만 통과
+                .map(String::toUpperCase)              // 각 요소를 변환
+                .distinct()                             // 중복 제거
+                .sorted()                                // 정렬
+                .forEach(System.out::println);
 
     }
 }
