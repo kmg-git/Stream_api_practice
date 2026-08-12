@@ -22,7 +22,14 @@ public class Main {
                 limit(3).
                 collect(Collectors.toList());
 
-        System.out.println(list);
+        double re = numbers.stream().
+                filter(n -> n%2 == 0).
+                mapToInt(n ->(int) Math.pow(n,2)).
+                filter(n -> n>=50).
+                summaryStatistics().getCount();
+                //???;
+
+        System.out.println(re);
 
 
     }
