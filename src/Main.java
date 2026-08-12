@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -6,21 +9,32 @@ import java.util.function.Supplier;
 // 에디터 여백에 있는 <icon src="AllIcons.Actions.Execute"/> 아이콘을 클릭하세요.
 public class Main {
     public static void main(String[] args) {
-        Function<Integer, Integer> doubleIt = x -> x * 2;
-        System.out.println("doubleIt.apply(5) = " + doubleIt.apply(5));
 
-        Function<Integer, Integer> square = x -> x * x;
-        System.out.println("square.apply(4) = " + square.apply(4));
 
-        Consumer<String> printer = name -> System.out.println("안녕, " + name);
-        printer.accept("철수");
+        List<Student> students = new ArrayList<>(List.of(
+                new Student("철수", 85),
+                new Student("영희", 95),
+                new Student("민수", 70)
+        ));
 
-        Supplier<String> greeting = () -> "환영합니다";
-        System.out.println(greeting.get());
+        System.out.println("=== 정렬 — 람다 ===");
+        students.sort((a, b) -> a.getScore() - b.getScore());
+        students.forEach(s -> System.out.println(s.name + ": " + s.score));
 
-        // 메서드 참조로 같은 걸 표현하면
-        Consumer<String> printerRef = System.out::println;
-        printerRef.accept("메서드 참조로 출력");
+        System.out.println("=== 정렬 — 메서드 참조 (Student::getScore) ===");
+        students.sort(Comparator.comparing(Student::getScore));
+        students.forEach(s -> System.out.println(s.name + ": " + s.score));
+
+        System.out.println("=== 특정 객체의 인스턴스 메서드 참조 ===");
+        Student chulsoo = students.get(0);
+        Runnable r1 = () -> chulsoo.introduce();   // 람다
+        Runnable r2 = chulsoo::introduce;           // 메서드 참조 (완전히 같은 뜻)
+        r1.run();
+        r2.run();
+
+        System.out.println("=== 불특정 객체의 인스턴스 메서드 참조 ===");
+        students.forEach(s -> s.introduce());       // 람다
+        students.forEach(Student::introduce);        // 메서드 참조 (완전히 같은 뜻)
 
     }
 }
