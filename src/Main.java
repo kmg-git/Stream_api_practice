@@ -18,13 +18,27 @@ public class Main {
                 new Order("영희", "소설", 15000, 1)
         );
 
-        Map<String, Integer> categoryMap = orders.stream()
+        Map<String, Integer> nameMap = orders.stream()
                 .collect(Collectors.groupingBy(
-                                order -> order.getCategory(),Collectors.summingInt(order -> order.getQuantity() * order.getPrice())
+                        order -> order.getCustomerName(),Collectors.summingInt(order -> order.getQuantity() * order.getPrice())
                         )
                 );
 
-        System.out.println(categoryMap);
+
+        List<Map.Entry<String,Integer>> list = new ArrayList<>(nameMap.entrySet());
+
+        list.sort(Map.Entry.<String, Integer>comparingByValue().reversed());
+
+        System.out.println(list);
+
+        //List<Map> sort = categoryMap.
+
+
+        //System.out.println(categoryMap);
+
+
+
+
 
 
     }
