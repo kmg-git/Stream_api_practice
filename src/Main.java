@@ -1,7 +1,4 @@
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -12,18 +9,22 @@ import java.util.stream.Collectors;
 public class Main {
     public static void main(String[] args) {
 
-        List<Employee> employees = List.of(
-                new Employee("철수", "개발", 4000),
-                new Employee("영희", "개발", 4500),
-                new Employee("민수", "디자인", 3800)
+        List<Order> orders = List.of(
+                new Order("철수", "소설", 15000, 2),
+                new Order("영희", "자기계발", 32000, 1),
+                new Order("민수", "소설", 12000, 3),
+                new Order("철수", "역사", 21000, 1),
+                new Order("지원", "자기계발", 28000, 2),
+                new Order("영희", "소설", 15000, 1)
         );
 
-        Map<String, List<Employee>> byDept = employees.stream()
-                .collect(Collectors.groupingBy(Employee::getDepartment));
+        Map<String, Integer> categoryMap = orders.stream()
+                .collect(Collectors.groupingBy(
+                                order -> order.getCategory(),Collectors.summingInt(order -> order.getQuantity() * order.getPrice())
+                        )
+                );
 
-        System.out.println(byDept);
-
-
+        System.out.println(categoryMap);
 
 
     }
