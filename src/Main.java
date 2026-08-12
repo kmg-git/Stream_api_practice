@@ -13,7 +13,7 @@ public class Main {
         List<String> names = List.of("철수", "영희", "민수", "영희", "지원");
 
         names.stream()
-                .filter(name -> name.startsWith("영"))  // 조건에 맞는 것만 통과
+                .filter(name -> name.matches("^영."))  // 조건에 맞는 것만 통과
                 .map(String::toUpperCase)              // 각 요소를 변환
                 .distinct()                             // 중복 제거
                 .sorted()                                // 정렬
